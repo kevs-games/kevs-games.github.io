@@ -1,0 +1,10 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Game closed</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#12304f;color:#fff;font:20px/1.5 system-ui,sans-serif;text-align:center}main{padding:24px;max-width:30em}h1{font-size:1.7em;line-height:1.25}</style></head>
+<body><main><h1>This game is no longer available.</h1><p id="m" role="status"></p></main>
+<script>
+// Removes only this game's saved copy from this device
+(async()=>{let n=0;
+try{for(const k of await caches.keys())if(/^jet(vr)?-/.test(k)&&await caches.delete(k))n++}catch(e){}
+try{for(const r of await navigator.serviceWorker.getRegistrations())if(await r.unregister())n++}catch(e){}
+if(n)document.getElementById('m').textContent='The copy saved on this device has been removed.'})()
+</script></body></html>
